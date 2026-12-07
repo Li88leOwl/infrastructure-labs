@@ -4,27 +4,29 @@ Day 1 is the date a topic is first studied. Review without notes before marking 
 
 | Topic | Start date | Day 1 | Day 2 | Day 4 | Day 7 | Day 14 | Day 30 | Next review |
 |---|---|---|---|---|---|---|---|---|
-| Operating systems | 2026-11-24 | U | R | — | — | — | — | 2026-12-07 |
-| CPU cores, processes, threads and scheduling | 2026-11-25 | U/X | — | — | R | — | — | 2026-12-08 |
-| CPU topology, logical CPUs and SMT | 2026-12-01 | U/X | R/X | U/X | — | — | — | 2026-12-07 |
-| Clock frequency and cache hierarchy/latency | 2026-12-01 | U | R/X (cache only) | U/X (cache only) | — | — | — | 2026-12-07 |
+| Operating systems | 2026-11-24 | U | R | — | — | U/X (CPU scheduling) | — | 2026-12-08 |
+| CPU cores, processes, threads and scheduling | 2026-11-25 | U/X | — | — | R | — | — | 2026-12-08 (early Day 14: U/X on 7 Dec) |
+| CPU topology, logical CPUs and SMT | 2026-12-01 | U/X | R/X | U/X | R | — | — | 2026-12-14 (target) |
+| Clock frequency and cache hierarchy/latency | 2026-12-01 | U | R/X (cache only) | U/X (cache only) | R (cache hits/misses only) | — | — | 2026-12-14 (target; clock not retested) |
 | ISA, virtualisation, NUMA and CPU security reports | 2026-12-01 | U | — | — | — | — | — | 2026-12-06 (catch-up) |
 | Practical CPU inspection (`lscpu`) | 2026-12-01 | P | — | — | — | — | — | 2026-12-06 (catch-up) |
 | WSL password recovery and sudo | 2026-12-01 | P | — | — | — | — | — | 2026-12-06 (catch-up) |
-| Kernel responsibilities and fault isolation | 2026-12-01 | U | U/X (kernel recall) | R (resource management) | — | — | — | 2026-12-07 |
-| System calls and permission checks | 2026-12-01 | U | R | — | — | — | — | 2026-12-07 |
-| CPU protection rings and root vs kernel mode | 2026-12-01 | U/X | R | — | — | — | — | 2026-12-07 |
+| Kernel responsibilities and fault isolation | 2026-12-01 | U | U/X (kernel recall) | R (resource management) | R (fault isolation only) | — | — | 2026-12-14 (target) |
+| System calls and permission checks | 2026-12-01 | U | R | — | R | — | — | 2026-12-14 (target) |
+| CPU protection rings and root vs kernel mode | 2026-12-01 | U/X | R | — | R | — | — | 2026-12-14 (target) |
 | Kernel release and Linux distribution | 2026-12-01 | U/P | R/P | — | — | — | — | 2026-12-07 |
-| Device drivers and loadable kernel modules | 2026-12-01 | U/X | X | R | — | — | — | 2026-12-07 |
+| Device drivers and loadable kernel modules | 2026-12-01 | U/X | X | R | U/X | — | — | 2026-12-10 (EOD) |
 | Kernel module security implications | 2026-12-01 | U/X | R | — | — | — | — | 2026-12-07 |
-| Practical kernel/distribution/module inspection | 2026-12-01 | P | R/P/X | R (dependencies only) | — | — | — | 2026-12-07 |
-| Terminal, shell and kernel distinctions | 2026-12-02 | U | R | — | — | — | — | 2026-12-05 |
-| Shell identification and environment variables | 2026-12-02 | U/P | R/P (environment only) | — | — | — | — | 2026-12-05 |
+| Practical kernel/distribution/module inspection | 2026-12-01 | P | R/P/X | R (dependencies only) | U/X (dependencies only) | — | — | 2026-12-10 (EOD) |
+| Terminal, shell and kernel distinctions | 2026-12-02 | U | R | R (late: 7 Dec) | — | — | — | 2026-12-08 |
+| Shell identification and environment variables | 2026-12-02 | U/P | R/P (environment only) | R (late: 7 Dec; environment only) | — | — | — | 2026-12-08 |
 | Commands, options and positional operands | 2026-12-02 | U/X | R | — | — | — | — | 2026-12-05 |
-| PATH, aliases and absolute executable paths | 2026-12-02 | U/X/P | R/X/P | — | — | — | — | 2026-12-05 |
-| Exit status and command separation | 2026-12-02 | U/X/P | R/P | — | — | — | — | 2026-12-05 |
-| System call tracing and file descriptors | 2026-12-03 | P/X | R/X (return vs exit; FD gap) | — | — | — | — | 2026-12-05 (reinforcement) |
-| Command resolution and WSL Python diagnosis | 2026-12-03 | U/P/X | — | — | — | — | — | 2026-12-05 |
+| PATH, aliases and absolute executable paths | 2026-12-02 | U/X/P | R/X/P | R (late: 7 Dec; PATH/absolute path only) | — | — | — | 2026-12-08 |
+| Exit status and command separation | 2026-12-02 | U/X/P | R/P | R (late: 7 Dec) | — | — | — | 2026-12-08 |
+| System call tracing and file descriptors | 2026-12-03 | P/X | R/X (return vs exit; FD gap) | U/X (late: 7 Dec) | — | — | — | 2026-12-09 or 10 (catch-up EOD) |
+| Command resolution and WSL Python diagnosis | 2026-12-03 | U/P/X | — | R (late: 7 Dec; command recall only) | — | — | — | 2026-12-09 (target) |
+| LAB-004 filesystem hierarchy, paths and permissions | 2026-12-07 | U/P/X | — | — | — | — | — | 2026-12-08 |
+| LAB-004 account identity, UID/GID and groups | 2026-12-07 | U/P/X | — | — | — | — | — | 2026-12-08 |
 
 Legend: I = Introduced; U = Understood; P = Practised; R = Retained; X = Needs revision; — = Not attempted. Combined marks indicate mixed results within a topic group or understanding and practical execution. Guided correction is not independent retention. R indicates independent recall at the stated checkpoint, not permanent mastery.
 
@@ -41,17 +43,23 @@ Legend: I = Introduced; U = Understood; P = Practised; R = Retained; X = Needs r
 - 3 December: LAB-003 Day 2 recall 6/7 concepts (absolute path accepted conceptually, version flag omitted); independent practical recall 2/3, command lookup guided. TRB-004 diagnosed Windows Python accessible through WSL, native python3 unresolved. Strace 6.13 ran successfully; write trace obtained; interpretation required reinforcement.
 - 4 December: Targeted LAB-002 Day 4 recall 4/6 conceptually accepted; SMT guided, cache clarification partly due to instructor wording. Kernel responsibilities, built-in vs loaded drivers, dependency direction independently recalled. Trace return value vs application exit distinguished; descriptor terminology incomplete. Remaining CPU and other untested topics stay open.
 
+- 5–6 December: No classroom study recorded; weekly assessment deferred to 7 December.
+- 7 December: WEEK-001 closed-book assessment: 13/18 (72.2%) independently correct; five partial/guided. LAB-001 3/5, LAB-002 3/6, LAB-003 7/7. Corrections provided; independent retention of OS responsibilities/CPU scheduling, concurrency vs parallelism, module dependencies, trace interpretation and built-in vs loadable drivers remains pending. CPU scheduling was not independently recalled even after hints. Previously untested topics remain open.
+- 7 December: LAB-004 introduced filesystem hierarchy, paths, directory permissions, account records, UID/GID, groups and least privilege. Practised read-only directory and identity inspection. Directory write permission, supplementary group count and group password placeholder required correction. Full navigation sequence and grep no-match status not independently verified. LAB-004 incomplete; no retention score assigned. Actual active duration not measured.
+- 7 December: Revised Week 02 approved: main lessons 12:30–13:00; EOD reinforcement Tue/Thu/Fri 20:30–20:45 EAT; Wednesday evening church; target LAB-008 by Saturday 12 December and 90% independent recall on Sunday. Planned targets are not actual results.
+
 ## Review targets (not calendar events)
 
 The following are target dates based on the original Day 1 convention. They do not create study events or approve future lessons; incorporate them into the relevant approved weekly sprint.
 
 | Topic group | Day 2 | Day 4 | Day 7 | Day 14 | Day 30 |
 |---|---|---|---|---|---|
-| OS fundamentals (24 Nov) | 25 Nov | 27 Nov (missed) | 30 Nov (late: reviewed 1 Dec) | 7 Dec | 23 Dec |
+| OS fundamentals (24 Nov) | 25 Nov | 27 Nov (missed) | 30 Nov (late: reviewed 1 Dec) | 7 Dec (partial) | 23 Dec |
 | CPU supplement (25 Nov) | 26 Nov (missed) | 28 Nov (missed) | 1 Dec (completed) | 8 Dec | 24 Dec |
 | New CPU topics and practical work (1 Dec) | 2 Dec (partial) | 4 Dec | 7 Dec | 14 Dec | 30 Dec |
 | LAB-002 kernel, user space and modules (1 Dec) | 2 Dec (partial) | 4 Dec (targeted) | 7 Dec | 14 Dec | 30 Dec |
-| LAB-003 shell and terminal (2 Dec) | 3 Dec (partial) | 5 Dec | 8 Dec | 15 Dec | 31 Dec |
+| LAB-003 shell and terminal (2 Dec) | 3 Dec (partial) | 5 Dec (late: 7 Dec, sampled) | 8 Dec | 15 Dec | 31 Dec |
 | System call tracing / WSL diagnosis (3 Dec) | 4 Dec (partial trace recall) | 6 Dec | 9 Dec | 16 Dec | 1 Jan 2027 |
+| LAB-004 filesystem and identity introduction (7 Dec) | 8 Dec | 10 Dec | 13 Dec | 20 Dec | 5 Jan 2027 |
 
-Next session priority: LAB-003 Day 4 revision, particularly PATH and command lookup, and SMT/cache reinforcement. Weekly assessment and sprint review target 6 December; catch up on previously untested concepts. LAB-004 may begin with learner approval; no new calendar events created.
+Next session priority: continue LAB-004 on 8 December at lunch. EOD: CPU scheduling, concurrency, LAB-003 Day 7 and LAB-004 Day 2 recall. Module and trace reinforcement on 10 December EOD; brief trace Day 7 recall on 9 December if time permits. See WEEK-002-study-plan.md. Previously untested topics remain open (clock frequency, ISA, virtualisation, NUMA, CPU security reports, lscpu reproduction, password recovery, kernel release/distribution, module security, command syntax and WSL Python diagnosis). Overdue entries in the table are intentional outstanding targets, not evidence of completion. No new calendar events created.
