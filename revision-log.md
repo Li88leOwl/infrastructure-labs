@@ -25,8 +25,10 @@ Day 1 is the date a topic is first studied. Review without notes before marking 
 | Exit status and command separation | 2026-12-02 | U/X/P | R/P | R (late: 7 Dec) | — | — | — | 2026-12-08 |
 | System call tracing and file descriptors | 2026-12-03 | P/X | R/X (return vs exit; FD gap) | U/X (late: 7 Dec) | — | — | — | 2026-12-09 or 10 (catch-up EOD) |
 | Command resolution and WSL Python diagnosis | 2026-12-03 | U/P/X | — | R (late: 7 Dec; command recall only) | — | — | — | 2026-12-09 (target) |
-| LAB-004 filesystem hierarchy, paths and permissions | 2026-12-07 | U/P/X | — | — | — | — | — | 2026-12-08 |
-| LAB-004 account identity, UID/GID and groups | 2026-12-07 | U/P/X | — | — | — | — | — | 2026-12-08 |
+| LAB-004 filesystem hierarchy, paths and permissions | 2026-12-07 | U/P/X | — | — | U/P/X (late: 15 Dec) | — | — | 2026-12-20 (target; brief catch-up next session) |
+| LAB-004 account identity, UID/GID and groups | 2026-12-07 | U/P/X | — | — | R/X (late: 15 Dec; account vs home only) | — | — | 2026-12-20 (target; UID/GID/groups still open) |
+| LAB-004 procfs, sysfs, devices and logs | 2026-12-09 | U/P/X | — | — | U/X (15 Dec; partial) | — | — | 2026-12-22 (Day 14 target) |
+| LAB-004 WSL boot and kernel/distribution | 2026-12-15 | U/P/X | — | — | — | — | — | 2026-12-16 (Day 2 target) |
 
 Legend: I = Introduced; U = Understood; P = Practised; R = Retained; X = Needs revision; — = Not attempted. Combined marks indicate mixed results within a topic group or understanding and practical execution. Guided correction is not independent retention. R indicates independent recall at the stated checkpoint, not permanent mastery.
 
@@ -48,6 +50,9 @@ Legend: I = Introduced; U = Understood; P = Practised; R = Retained; X = Needs r
 - 7 December: LAB-004 introduced filesystem hierarchy, paths, directory permissions, account records, UID/GID, groups and least privilege. Practised read-only directory and identity inspection. Directory write permission, supplementary group count and group password placeholder required correction. Full navigation sequence and grep no-match status not independently verified. LAB-004 incomplete; no retention score assigned. Actual active duration not measured.
 - 7 December: Revised Week 02 approved: main lessons 12:30–13:00; EOD reinforcement Tue/Thu/Fri 20:30–20:45 EAT; Wednesday evening church; target LAB-008 by Saturday 12 December and 90% independent recall on Sunday. Planned targets are not actual results.
 
+- 9 December: Catch-up recall sampled concurrency, CPU scheduling, module dependency direction, built-in/loadable drivers, and trace interpretation. Four of five concepts accepted independently; descriptor/trace interpretation needed correction. LAB-004 practical work continued with configuration, logs, temporary directories, procfs, sysfs and device nodes. Retention of untaught/untested topics not assumed.
+- 15 December: LAB-004 initial study and guided practical completed. Theory recall 4/10, final practical command recall 3/5, sticky bit follow-up 1/1: 8/16 independently accepted (50%, reconstructed from classroom responses). Corrections and guided retries excluded from independent score. Relative paths, kernel versus distro checks, integrity, group/permission details and procfs lifecycle need reinforcement. Explicit pwd and post-exit procfs verification still pending. Device numbering was not independently retested. LAB-005 not started. Previous weekly sprint targets were not met; no new schedule approved.
+
 ## Review targets (not calendar events)
 
 The following are target dates based on the original Day 1 convention. They do not create study events or approve future lessons; incorporate them into the relevant approved weekly sprint.
@@ -60,6 +65,8 @@ The following are target dates based on the original Day 1 convention. They do n
 | LAB-002 kernel, user space and modules (1 Dec) | 2 Dec (partial) | 4 Dec (targeted) | 7 Dec | 14 Dec | 30 Dec |
 | LAB-003 shell and terminal (2 Dec) | 3 Dec (partial) | 5 Dec (late: 7 Dec, sampled) | 8 Dec | 15 Dec | 31 Dec |
 | System call tracing / WSL diagnosis (3 Dec) | 4 Dec (partial trace recall) | 6 Dec | 9 Dec | 16 Dec | 1 Jan 2027 |
-| LAB-004 filesystem and identity introduction (7 Dec) | 8 Dec | 10 Dec | 13 Dec | 20 Dec | 5 Jan 2027 |
+| LAB-004 filesystem and identity introduction (7 Dec) | 8 Dec | 10 Dec | 13 Dec (late assessment 15 Dec) | 20 Dec | 5 Jan 2027 |
+| LAB-004 procfs, sysfs, devices and logs (9 Dec) | 10 Dec | 12 Dec | 15 Dec (partial) | 22 Dec | 7 Jan 2027 |
+| LAB-004 boot/kernel/distro (15 Dec) | 16 Dec | 18 Dec | 21 Dec | 28 Dec | 13 Jan 2027 |
 
-Next session priority: continue LAB-004 on 8 December at lunch. EOD: CPU scheduling, concurrency, LAB-003 Day 7 and LAB-004 Day 2 recall. Module and trace reinforcement on 10 December EOD; brief trace Day 7 recall on 9 December if time permits. See WEEK-002-study-plan.md. Previously untested topics remain open (clock frequency, ISA, virtualisation, NUMA, CPU security reports, lscpu reproduction, password recovery, kernel release/distribution, module security, command syntax and WSL Python diagnosis). Overdue entries in the table are intentional outstanding targets, not evidence of completion. No new calendar events created.
+Next session priority: brief closed-book LAB-004 path, procfs and kernel/distro recall, then agree whether to progress to LAB-005. The Week 02 sprint did not meet the earlier LAB-008 target; no new weekly schedule is approved. Previously untested topics remain open (clock frequency, ISA, virtualisation, NUMA, CPU security reports, lscpu reproduction, password recovery, module security, command syntax and WSL Python diagnosis). Overdue entries in the table are intentional outstanding targets, not evidence of completion. Review targets do not create calendar events.
