@@ -1,7 +1,8 @@
 # LAB-004 — Linux Filesystem Hierarchy
 
 Date started: 7 December 2026  
-Status: **In progress — instructor-compiled draft for learner review**  
+Date completed: 15 December 2026  
+Status: **Initial study and guided practical complete — independent retention needs revision; learner review pending**  
 Environment: Debian on WSL2; identifying account names and workplace paths anonymised.
 
 ## What I covered
@@ -35,7 +36,7 @@ echo $HOME
 ls -ld "$HOME"
 ```
 
-Observed navigation from `/usr` to `/`. The full requested `/home` to user-home navigation sequence was not submitted. The user's home directory was `/home/labuser` (anonymised) with mode `drwx------`. The `$HOME` form above is the portable equivalent of the literal path used during the exercise.
+Observed navigation from `/usr` to `/`. The full requested `/home` to user-home navigation sequence was not submitted on 7 December; a later session reached the home directory using `cd ~`. The user's home directory was `/home/labuser` (anonymised) with mode `drwx------`. The `$HOME` form above is the portable equivalent of the literal path used during the exercise.
 
 ```bash
 grep '^labuser:' /etc/passwd
@@ -60,8 +61,62 @@ Seven listed groups including the primary group means six supplementary groups i
 - The `x` in the group record is a placeholder, not the stored password hash.
 - Recheck the exit status of a grep lookup with no match; not independently assessed today.
 
-## Remaining work
+## What I covered subsequently (9–15 December)
 
-Inspect and explain `/etc`, `/var`, `/tmp`, `/boot`, `/proc`, `/sys`, `/dev` and other relevant directories. Practise complete absolute/relative navigation. Finish LAB-004 practical evidence and assess recall without notes. Detailed file permissions and user/group administration will be revisited in LAB-006 and LAB-007.
+| Path | Role | Observation or operational relevance |
+|---|---|---|
+| `/etc` | Host and system configuration | Account records, hostname, networking, SSH and sudo configuration. Unauthorised edits can break dependencies or weaken security. |
+| `/var` | Variable data | Logs, caches, package state and spools. Growth can fill a filesystem. |
+| `/var/log` | Log files | Current and rotated logs were visible. Historical records help diagnose incidents; retention and permissions matter. |
+| `/tmp` | Short-lived temporary files | May be cleared on reboot or by policy. |
+| `/var/tmp` | Longer-lived temporary files | Normally expected to survive reboots, but not permanent storage. |
+| `/proc` | Virtual filesystem exposing process and kernel information | PID directories reflect live processes, not historical records. |
+| `/sys` | Virtual filesystem exposing kernel device and driver representations | `/sys/class/net` showed `eth0` and `lo`. Devices may be virtual. |
+| `/dev` | Device nodes and other device interfaces | Applications interact with devices through these interfaces; raw disk access is sensitive. |
+| `/boot` | Boot-related files on conventional Linux installations | Empty apart from dot entries in this WSL2 distribution; does not prove absence of a running kernel. |
+| `/mnt` | Mount locations | WSL presented Windows C: under `/mnt/c`. |
 
-No independent LAB-004 retention score has been assigned. The weekly assessment on 7 December covered LAB-001 through LAB-003 only.
+### Temporary directories and the sticky bit
+
+Both `/tmp` and `/var/tmp` displayed `drwxrwxrwt`. Everyone may normally create entries, but the sticky bit restricts deletion/renaming of entries to the entry owner, directory owner or an appropriately privileged process. It does not itself prevent reading or modifying file contents; those depend on the file's permissions and other controls.
+
+### Live kernel information versus historical evidence
+
+`/proc/1/comm` returned `systemd`. The background command `sleep 120 & echo $!` returned a process ID, and the matching `/proc/PID` directory was visible while it ran. Once a process exits and is reaped, its directory disappears. A PID can be reused. Unlike logs, procfs is not a reliable historical audit trail. The shell reported the sleep job finished; post-exit directory inspection was not submitted.
+
+### Devices, partitions and failure domains
+
+- `c` indicates a character device, `b` a block device. Character devices expose byte-oriented interfaces; block devices expose block-oriented access. Examples: `/dev/tty`, `/dev/null` and `/dev/sda`.
+- Major/minor numbers identify device types and instances for kernel handling. The four guest-visible disks had major 8 and minors 0, 16, 32, 48. In this traditional sd numbering range a hypothetical partition 2 on sdb would be `/dev/sdb2`, major 8, minor 18. This naming/numbering pattern is not universal, nor does a disk have three partitions by default.
+- The submitted `lsblk` showed four guest-visible disks, no listed partitions. WSL2 virtual disks are not evidence of four physical host disks.
+- Partitions are logical divisions of a disk. If the underlying disk fails, partitions on it can all become inaccessible. A backup on another physical disk reduces the shared failure risk; it is not sufficient protection against every failure, e.g. host compromise or site loss.
+
+### WSL2 kernel versus distribution
+
+The running kernel identified itself as `6.18.33.2-microsoft-standard-WSL2` via `uname -r` and `cat /proc/sys/kernel/osrelease`. The distro identified itself as Debian GNU/Linux 13 (trixie), full version 13.8, via `cat /etc/os-release` on 15 December. Microsoft supplies the WSL2 Linux kernel outside the distro's own `/boot`; distro libraries and user-space tooling can differ even if kernel versions match. A failed `uname` invocation alone is not proof of a missing kernel.
+
+### My explanation without notes (paraphrased from my classroom answers; corrections above)
+
+- Historical logs help trace incidents and identify earlier fixes; disk exhaustion makes subsequent logging unreliable.
+- Procfs is insufficient for historical investigation because its process information disappears once the process terminates.
+- Sysfs is a window into the kernel's representation of devices/drivers; dev provides interfaces applications use to interact with devices.
+- I would put backups on a different physical disk to avoid a shared single point of failure.
+- Deleting a home directory is not the same as deleting the user account.
+- Sticky bit limits who can delete or rename entries in a shared directory.
+
+## What I still need to reinforce
+
+- Exact paths: `/var/log`, `/var/tmp`; relative paths using each `..` and slash precisely.
+- Distinguish directory listing, traversal and modification permissions; sticky bit exceptions.
+- UID/GID, supplementary group count, password placeholder; independently retest.
+- Distinguish procfs, sysfs and device nodes without hints; reproduce the process disappearance check.
+- Device naming and partition numbering; avoid assuming virtual/physical topology from names.
+- Security: confidentiality = preventing unauthorised disclosure; integrity = preventing unauthorised or unintended alteration/destruction; availability = ensuring authorised access when needed.
+- `uname -r` verifies kernel release; `/etc/os-release` identifies distribution.
+- Detailed file permissions and user/group administration remain for later labs.
+
+## References to consult
+
+Local manuals: `man 7 hier`, `man 5 proc`, `man 5 passwd`, `man 5 group`, `man ls`, `man lsblk`, `man bash`. These are suggested references, not a record of pages already read.
+
+See [practical evidence](../Labs/LAB-004-practical-filesystem-navigation.md), [session assessment](../Assessments/LAB-004-assessment.md) and [troubleshooting](../../Troubleshooting/TRB-005-linux-path-navigation.md). This notebook is a reviewed instructor compilation of the learner's own submitted explanations and terminal output, not a claim of independent mastery.
